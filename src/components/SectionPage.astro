@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+interface Props { title: string; description: string; eyebrow: string; heading: string; lead: string; esHref: string; enHref: string; canonical?: string; alternateEs?: string; alternateEn?: string; }
+const { title, description, eyebrow, heading, lead, esHref, enHref, canonical, alternateEs, alternateEn } = Astro.props;
+const es = Astro.url.pathname.startsWith('/es/');
+const origin = 'https://alejandro-rda.github.io';
+---
+<Layout title={`${title} | Alejandro Ruiz del Aguila`} description={description} locale={es ? 'es' : 'en'} canonical={canonical} alternateEs={alternateEs === undefined ? origin + esHref : alternateEs} alternateEn={alternateEn === undefined ? origin + enHref : alternateEn}>
+  <Navbar esHref={esHref} enHref={enHref} />
+  <main class="section-page">
+    <header class="section-hero">
+      <p class="section-eyebrow">{eyebrow}</p>
+      <h1>{heading}</h1>
+      <p class="section-lead">{lead}</p>
+    </header>
+    <slot />
+  </main>
+  <footer class="section-footer"><span>© {new Date().getFullYear()} Alejandro Ruiz del Aguila</span><a href={es ? '/es/#contact' : '/#contact'}>{es ? 'Hablemos de tu proyecto' : 'Let’s talk about your project'} ↗</a></footer>
+</Layout>

@@ -1,4 +1,5 @@
 ---
+const isEs = Astro.url.pathname.startsWith('/es');
 const articles = [
   { emoji: "⚽", title: "Harnessing Machine Learning to Revolutionize Football's Set Pieces", type: "Medium", url: "https://alejandror-da.medium.com/" },
   { emoji: "🐳", title: "Revolutionizing Perforce Client Management with Docker, GitLab CI/CD, and Jenkins", type: "Medium", url: "https://alejandror-da.medium.com/" },
@@ -40,5 +41,6 @@ const articles = [
         </a>
       ))}
     </div>
+    <a class="section-link" href={isEs ? "/es/articulos/" : "/articles/"}>{isEs ? "Ir a la biblioteca de artículos" : "Explore the article library"} ↗</a>
   </div>
 </section>

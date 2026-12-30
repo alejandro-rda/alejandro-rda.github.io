@@ -1,0 +1,11 @@
+---
+import SectionPage from '../SectionPage.astro';
+import { articles, articlePath } from '../../lib/articles';
+const es = Astro.url.pathname.startsWith('/es/');
+const lang = es ? 'es' : 'en';
+const localized = articles.filter((article) => article.lang === lang);
+---
+<SectionPage title={es ? 'Artículos' : 'Articles'} description={es ? 'Artículos sobre fútbol, datos, ingeniería y tecnología de Alejandro Ruiz del Aguila.' : 'Articles about football, data, engineering and technology by Alejandro Ruiz del Aguila.'} eyebrow={es ? 'Ideas · aprendizaje · práctica' : 'Ideas · learning · practice'} heading={es ? 'Notas desde el campo y el código.' : 'Notes from the pitch and the code.'} lead={es ? 'Un espacio para compartir aprendizajes sobre fútbol, datos, tecnología y las preguntas que conectan estos mundos.' : 'A space to share lessons about football, data, technology and the questions that connect them.'} esHref="/es/articulos/" enHref="/articles/">
+  <div class="section-heading"><p class="section-eyebrow">{es ? 'Biblioteca' : 'Library'}</p><h2>{es ? 'Artículos y perspectivas.' : 'Articles and perspectives.'}</h2></div>
+  {localized.length ? <div class="article-list">{localized.map((article) => <a class="article-row" href={articlePath(article.lang, article.slug)}><div><span class="card-caption">{article.category} · <time datetime={article.date}>{new Intl.DateTimeFormat(es ? 'es-ES' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${article.date}T12:00:00Z`))}</time></span><h3>{article.title}</h3><p>{article.description}</p></div><span aria-hidden="true">↗</span></a>)}</div> : <div class="section-callout empty-library"><div><p class="section-eyebrow">{es ? 'Una biblioteca en construcción' : 'A growing library'}</p><h2>{es ? 'Próximamente, mis artículos aquí.' : 'My articles will be here soon.'}</h2><p>{es ? 'Estoy preparando este espacio para reunir mis publicaciones. Mientras tanto, puedes leer mis artículos en Medium.' : 'I’m preparing this space to bring my writing together. In the meantime, you can read my articles on Medium.'}</p><a class="section-link" href="https://alejandror-da.medium.com/" target="_blank" rel="noopener noreferrer">{es ? 'Visitar mi perfil de Medium' : 'Visit my Medium profile'} ↗</a></div></div>}
+</SectionPage>

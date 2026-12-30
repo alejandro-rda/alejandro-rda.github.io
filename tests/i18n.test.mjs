@@ -52,3 +52,29 @@ for (const locale of ['en', 'es']) {
     assert.ok(links.includes('https://www.youtube.com/@jugadapreparada2161'));
   });
 }
+
+for (const [locale, section, directory, counterpart, heading] of [
+  ['es', 'football', 'es/futbol', '/football/', 'El juego primero. Los datos, con contexto.'],
+  ['en', 'football', 'football', '/es/futbol/', 'The game first. Data in context.'],
+  ['es', 'projects', 'es/proyectos', '/projects/', 'Ideas que se convierten en herramientas.'],
+  ['en', 'projects', 'projects', '/es/proyectos/', 'Ideas turned into tools.'],
+  ['es', 'articles', 'es/articulos', '/articles/', 'Notas desde el campo y el código.'],
+  ['en', 'articles', 'articles', '/es/articulos/', 'Notes from the pitch and the code.'],
+]) {
+  test(`${locale} ${section} has working localised navigation and metadata`, async () => {
+    const document = parse(await readFile(`dist/${directory}/index.html`, 'utf8'));
+    const all = nodes(document);
+    assert.equal(attribute(all.find((node) => node.tagName === 'html'), 'lang'), locale);
+    assert.equal(text(all.find((node) => node.tagName === 'h1')), heading);
+    const other = locale === 'es' ? 'en' : 'es';
+    const switchLink = all.find((node) => attribute(node, 'data-language') === other);
+    assert.equal(attribute(switchLink, 'href'), counterpart);
+    const alternate = all.find((node) => attribute(node, 'hreflang') === other);
+    assert.equal(attribute(alternate, 'href'), `https://alejandro-rda.github.io${counterpart}`);
+    const canonical = all.find((node) => attribute(node, 'rel') === 'canonical');
+    assert.equal(attribute(canonical, 'href'), `https://alejandro-rda.github.io/${directory}/`);
+    if (section === 'articles') {
+      assert.ok(all.some((node) => attribute(node, 'href') === 'https://alejandror-da.medium.com/'));
+    }
+  });
+}
