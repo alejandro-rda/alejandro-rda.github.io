@@ -31,6 +31,13 @@ for (const locale of ['en', 'es']) {
     assert.ok(sectionText.includes(locale === 'es' ? 'Ver el canal en YouTube' : 'Watch the YouTube channel'));
     const about = all.find((node) => attribute(node, 'id') === 'about');
     assert.ok(text(about).includes(locale === 'es' ? 'Sobre mí' : 'About Me'));
+    const hero = all.find((node) => attribute(node, 'id') === 'hero');
+    assert.ok(text(hero).includes(locale === 'es' ? 'Analista de fútbol freelance' : 'Freelance Football Analyst'));
+    assert.ok(text(hero).includes(locale === 'es' ? 'Más de 10 años de experiencia tecnológica' : '10+ years of technology experience'));
+    assert.ok(!text(hero).includes('Open to hybrid/remote'));
+    const contact = all.find((node) => attribute(node, 'id') === 'contact');
+    assert.ok(text(contact).includes(locale === 'es' ? 'consultoría freelance' : 'freelance consulting'));
+    assert.ok(text(contact).includes(locale === 'es' ? 'webs de scouting a medida' : 'custom scouting websites'));
 
     const switchLinks = all.filter((node) => attribute(node, 'data-language'));
     assert.equal(switchLinks.length, 2);

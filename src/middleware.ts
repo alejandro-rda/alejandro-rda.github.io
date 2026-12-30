@@ -53,10 +53,10 @@ export const onRequest = defineMiddleware(async ({ url }, next) => {
         if (attr.name === 'aria-label' && attr.value === 'Toggle theme') attr.value = 'Cambiar tema';
         if (attr.name === 'placeholder' && attr.value === 'enter secret code...') attr.value = 'introduce el código secreto...';
         if (attr.name === 'content' && attributes.some((a) => ['description', 'og:description'].includes(a.value))) {
-          attr.value = 'Arquitecto DevOps y cloud y científico de datos de fútbol. Plataformas multicloud, scouting, balón parado y análisis deportivo.';
+          attr.value = 'Analista de fútbol freelance para clubes y equipos. Análisis de vídeo, informes y webs de scouting a distancia. Arquitecto DevOps y cloud con más de 10 años de experiencia técnica.';
         }
         if (attr.name === 'content' && attributes.some((a) => a.name === 'property' && a.value === 'og:title')) {
-          attr.value = 'Alejandro Ruiz del Aguila — Arquitecto DevOps y Cloud | Científico de datos de fútbol';
+          attr.value = 'Alejandro Ruiz del Aguila — Analista de fútbol freelance | Arquitecto DevOps y Cloud';
         }
       }
     } else {

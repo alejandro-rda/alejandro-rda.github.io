@@ -7,14 +7,14 @@
   --color-base: 10 10 15;
   --color-surface: 18 18 26;
   --color-surface-light: 26 26 46;
-  --color-accent: 0 212 255;
-  --color-accent-alt: 123 97 255;
+  --color-accent: 100 230 160;
+  --color-accent-alt: 38 181 116;
   --color-text: 228 228 231;
   --color-text-muted: 139 139 158;
   --color-border: 42 42 62;
   --dot-opacity: 0.03;
   --glow-strength: 0.15;
-  --shadow-accent: 0 212 255;
+  --shadow-accent: 55 200 130;
 }
 
 /* ===== Light theme ===== */
@@ -22,14 +22,14 @@
   --color-base: 248 249 252;
   --color-surface: 255 255 255;
   --color-surface-light: 233 236 244;
-  --color-accent: 0 140 210;
-  --color-accent-alt: 90 60 210;
+  --color-accent: 0 115 73;
+  --color-accent-alt: 14 103 72;
   --color-text: 26 26 46;
   --color-text-muted: 92 92 122;
   --color-border: 210 214 228;
   --dot-opacity: 0.06;
   --glow-strength: 0.08;
-  --shadow-accent: 0 140 210;
+  --shadow-accent: 0 115 73;
 }
 
 /* ===== Theme transition ===== */
