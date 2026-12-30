@@ -2,14 +2,22 @@
 interface Props {
   title?: string;
   description?: string;
+  locale?: "es" | "en";
+  canonical?: string;
+  alternateEs?: string;
+  alternateEn?: string;
 }
 const {
   title = "Alejandro Ruiz del Aguila — Freelance Football Analyst | DevOps & Cloud Architect",
   description = "Freelance football analyst for clubs and teams. Remote video analysis, scouting reports and websites. DevOps and cloud architect with 10+ years of technical experience.",
+  locale = Astro.url.pathname.startsWith("/es") ? "es" : "en",
+  canonical = new URL(Astro.url.pathname, Astro.site).href,
+  alternateEs = "https://alejandro-rda.github.io/es/",
+  alternateEn = "https://alejandro-rda.github.io/",
 } = Astro.props;
 ---
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang={locale} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,9 +26,10 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="alternate" hreflang="en" href="https://alejandro-rda.github.io/" />
-    <link rel="alternate" hreflang="es" href="https://alejandro-rda.github.io/es/" />
-    <link rel="alternate" hreflang="x-default" href="https://alejandro-rda.github.io/" />
+    <link rel="canonical" href={canonical} />
+    {alternateEn && <link rel="alternate" hreflang="en" href={alternateEn} />}
+    {alternateEs && <link rel="alternate" hreflang="es" href={alternateEs} />}
+    {alternateEn && <link rel="alternate" hreflang="x-default" href={alternateEn} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

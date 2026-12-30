@@ -1,20 +1,27 @@
 ---
+interface Props { esHref?: string; enHref?: string; }
+const isEs = Astro.url.pathname.startsWith('/es');
+const paths = [
+  { en: '/', es: '/es/' },
+  { en: '/football/', es: '/es/futbol/' },
+  { en: '/projects/', es: '/es/proyectos/' },
+  { en: '/articles/', es: '/es/articulos/' },
+];
+const current = paths.find((item) => item.en === Astro.url.pathname || item.es === Astro.url.pathname) ?? paths[0];
+const { esHref = current.es, enHref = current.en } = Astro.props;
+const home = isEs ? '/es/' : '/';
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#football", label: "Football" },
-  { href: "#impact", label: "Impact" },
-  { href: "#stack", label: "Stack" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#publications", label: "Writing" },
-  { href: "#education", label: "Education" },
-  { href: "#beyond", label: "Beyond" },
-  { href: "#contact", label: "Contact" },
+  { href: home, label: isEs ? 'Inicio' : 'Home' },
+  { href: isEs ? '/es/futbol/' : '/football/', label: isEs ? 'Fútbol' : 'Football' },
+  { href: isEs ? '/es/proyectos/' : '/projects/', label: isEs ? 'Proyectos' : 'Projects' },
+  { href: isEs ? '/es/articulos/' : '/articles/', label: isEs ? 'Artículos' : 'Articles' },
+  { href: `${home}#experience`, label: isEs ? 'Experiencia' : 'Experience' },
+  { href: `${home}#contact`, label: isEs ? 'Contacto' : 'Contact' },
 ];
 ---
 <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 backdrop-blur-md bg-dark/80 border-b border-border/50">
   <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-    <a href="#" class="font-mono text-sm font-bold text-accent tracking-wider">AR<span class="text-accent-alt">DA</span></a>
+    <a href={home} aria-label={isEs ? "Inicio" : "Home"} class="font-mono text-sm font-bold text-accent tracking-wider">AR<span class="text-accent-alt">DA</span></a>
     <div class="hidden xl:flex items-center gap-4">
       {links.map((link) => (
         <a href={link.href} class="text-xs font-mono text-text-muted hover:text-accent transition-colors duration-200 uppercase tracking-wider">
@@ -23,13 +30,13 @@ const links = [
       ))}
     </div>
     <div class="flex items-center gap-3">
-      <div class="language-switch" role="group" aria-label="Language">
-        <a href="/es/" lang="es" data-language="es" aria-label="Español">ES</a>
+      <div class="language-switch" role="group" aria-label={isEs ? "Idioma" : "Language"}>
+        <a href={esHref} lang="es" data-language="es" aria-label="Español" aria-current={isEs ? "page" : undefined}>ES</a>
         <span aria-hidden="true">/</span>
-        <a href="/" lang="en" data-language="en" aria-label="English">EN</a>
+        <a href={enHref} lang="en" data-language="en" aria-label="English" aria-current={!isEs ? "page" : undefined}>EN</a>
       </div>
       <!-- Theme toggle -->
-      <button id="theme-toggle" class="p-2 rounded-lg border border-border/50 bg-surface/30 hover:border-accent hover:text-accent transition-all duration-300 text-text-muted" aria-label="Toggle theme">
+      <button id="theme-toggle" class="p-2 rounded-lg border border-border/50 bg-surface/30 hover:border-accent hover:text-accent transition-all duration-300 text-text-muted" aria-label={isEs ? "Cambiar tema" : "Toggle theme"}>
         <!-- Sun icon (shown in dark mode) -->
         <svg id="icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -40,7 +47,7 @@ const links = [
         </svg>
       </button>
       <!-- Mobile menu button -->
-      <button id="mobile-menu-btn" class="xl:hidden text-text-muted hover:text-accent" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <button id="mobile-menu-btn" class="xl:hidden text-text-muted hover:text-accent" aria-label={isEs ? "Abrir menú" : "Open menu"} aria-expanded="false" aria-controls="mobile-menu">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>

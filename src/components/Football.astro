@@ -1,5 +1,6 @@
 ---
 const channel = 'https://www.youtube.com/@jugadapreparada2161';
+const isEs = Astro.url.pathname.startsWith('/es');
 ---
 
 <section id="football" lang="es" aria-labelledby="football-title" class="football-section">
@@ -12,6 +13,8 @@ const channel = 'https://www.youtube.com/@jugadapreparada2161';
         El objetivo es convertir información compleja en preguntas y herramientas útiles para el fútbol.
       </p>
     </div>
+
+    <a class="football-link" style="margin-bottom: 3rem" href={isEs ? "/es/futbol/" : "/football/"}>{isEs ? "Descubrir servicios de fútbol" : "Explore football services"} <span aria-hidden="true">↗</span></a>
 
     <div class="football-group" aria-labelledby="scouting-title">
       <div class="group-heading">

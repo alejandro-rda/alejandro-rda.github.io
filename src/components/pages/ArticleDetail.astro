@@ -1,0 +1,19 @@
+---
+import SectionPage from '../SectionPage.astro';
+import { articles, articlePath, type ArticleMeta } from '../../lib/articles';
+interface Props { article: ArticleMeta & { Content: any } }
+const { article } = Astro.props;
+const { Content } = article;
+const es = article.lang === 'es';
+const translation = articles.find((item) => item.slug === article.slug && item.lang !== article.lang);
+const esHref = es ? articlePath('es', article.slug) : translation ? articlePath('es', article.slug) : '/es/articulos/';
+const enHref = !es ? articlePath('en', article.slug) : translation ? articlePath('en', article.slug) : '/articles/';
+const origin = 'https://alejandro-rda.github.io';
+const alternateEs = es || translation ? origin + esHref : '';
+const alternateEn = !es || translation ? origin + enHref : '';
+---
+<SectionPage title={article.title} description={article.description} eyebrow={`${article.category} · ${article.date}`} heading={article.title} lead={article.description} esHref={esHref} enHref={enHref} canonical={article.canonicalUrl} alternateEs={alternateEs} alternateEn={alternateEn}>
+  <article class="article-body"><Content /></article>
+  {article.mediumUrl && <p class="article-source">{es ? 'Publicado también en' : 'Also published on'} <a class="section-link" href={article.mediumUrl} target="_blank" rel="noopener noreferrer">Medium ↗</a></p>}
+  <a class="section-link" href={es ? '/es/articulos/' : '/articles/'}>← {es ? 'Todos los artículos' : 'All articles'}</a>
+</SectionPage>
