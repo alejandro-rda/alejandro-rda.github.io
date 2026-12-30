@@ -68,8 +68,13 @@ const channel = 'https://www.youtube.com/@jugadapreparada2161';
             Explorar GreenPredictor <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <div class="feature-topics" aria-label="Áreas de análisis de GreenPredictor">
-          <span>Goles</span><span>Córners</span><span>Tiros</span><span>Tiros a puerta</span>
+        <div class="greenpredictor-identity">
+          <div class="greenpredictor-logo" aria-hidden="true">
+            <img src="/images/greenpredictor.png" alt="" width="546" height="457" loading="lazy" />
+          </div>
+          <div class="feature-topics" aria-label="Áreas de análisis de GreenPredictor">
+            <span>Goles</span><span>Córners</span><span>Tiros</span><span>Tiros a puerta</span>
+          </div>
         </div>
       </article>
     </div>
@@ -87,7 +92,9 @@ const channel = 'https://www.youtube.com/@jugadapreparada2161';
             Ver el canal en YouTube <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <div class="jugada-mark" aria-hidden="true"><span>JP</span><small>JUGADA<br />PREPARADA</small></div>
+        <div class="jugada-mark" aria-hidden="true">
+          <img src="/images/jugada-preparada.png" alt="" width="500" height="500" loading="lazy" />
+        </div>
       </article>
     </div>
   </div>
@@ -118,11 +125,13 @@ const channel = 'https://www.youtube.com/@jugadapreparada2161';
   .football-link { display: inline-flex; gap: .6rem; align-items: center; color: rgb(var(--color-accent)); font-size: .9rem; font-weight: 700; margin-top: 1.45rem; text-decoration: underline; text-underline-offset: .25em; }
   .football-link:hover { color: rgb(var(--color-text)); }
   .football-link:focus-visible { outline: 2px solid rgb(var(--color-accent)); outline-offset: 5px; }
+  .greenpredictor-identity { width: 16rem; }
+  .greenpredictor-logo { display: flex; align-items: center; justify-content: center; height: 9.5rem; margin-bottom: .6rem; padding: .8rem 1.4rem; border-radius: .75rem; background: #fff; }
+  .greenpredictor-logo img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
   .feature-topics { display: grid; grid-template-columns: repeat(2, minmax(7rem, 1fr)); gap: .6rem; }
   .feature-topics span { color: rgb(var(--color-text)); background: rgb(var(--color-surface) / .65); border: 1px solid rgb(var(--color-border)); border-radius: .75rem; padding: .8rem 1rem; font-size: .82rem; text-align: center; }
-  .jugada-mark { display: flex; align-items: center; gap: 1rem; color: rgb(var(--color-text)); }
-  .jugada-mark span { font-size: 4.5rem; font-weight: 900; line-height: 1; letter-spacing: -.08em; color: rgb(var(--color-accent-alt)); }
-  .jugada-mark small { font-family: 'JetBrains Mono', monospace; font-size: .65rem; line-height: 1.55; letter-spacing: .08em; }
+  .jugada-mark { display: grid; place-items: center; width: 10rem; height: 10rem; border-radius: 50%; background: #fff; padding: .8rem; }
+  .jugada-mark img { width: 100%; height: auto; }
   @media (max-width: 850px) {
     .scouting-grid { grid-template-columns: 1fr; }
     .football-card { min-height: 0; }
@@ -132,6 +141,7 @@ const channel = 'https://www.youtube.com/@jugadapreparada2161';
     .football-section { padding: 5rem 1.2rem; }
     .football-intro { margin-bottom: 3.5rem; }
     .football-feature { grid-template-columns: 1fr; gap: 1.75rem; }
+    .greenpredictor-identity { width: min(100%, 20rem); }
     .feature-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
