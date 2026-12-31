@@ -73,8 +73,34 @@ for (const [locale, section, directory, counterpart, heading] of [
     assert.equal(attribute(alternate, 'href'), `https://alejandro-rda.github.io${counterpart}`);
     const canonical = all.find((node) => attribute(node, 'rel') === 'canonical');
     assert.equal(attribute(canonical, 'href'), `https://alejandro-rda.github.io/${directory}/`);
+    if (section === 'football') {
+      assert.ok(text(document).includes('El Mundial de los Datos 2026'));
+      assert.ok(text(document).includes('Sports Data Campus'));
+    }
     if (section === 'articles') {
       assert.ok(all.some((node) => attribute(node, 'href') === 'https://alejandror-da.medium.com/'));
     }
+  });
+}
+
+for (const locale of ['es', 'en']) {
+  test(`${locale} career includes the supplied profile while keeping the current role discreet`, async () => {
+    const path = locale === 'es' ? 'dist/es/index.html' : 'dist/index.html';
+    const document = parse(await readFile(path, 'utf8'));
+    const all = nodes(document);
+    const experience = all.find((node) => attribute(node, 'id') === 'experience');
+    const cards = nodes(experience).filter((node) => node.tagName === 'article');
+    assert.equal(cards.length, 20);
+    for (const company of ['Sabadell Digital', 'Trilogy', 'Right People Group', 'Potrero Digital', 'New Horizons Computer Learning Centers']) {
+      assert.ok(cards.some((card) => attribute(card, 'data-company') === company), company);
+    }
+    const current = cards.find((card) => attribute(card, 'data-company') === 'Sabadell Digital');
+    assert.equal(text(current), locale === 'es' ? 'Sabadell Digital Arquitecto DevOps May 2026 – Actualidad Provincia de Madrid' : 'Sabadell Digital DevOps Architect May 2026 – Present Madrid area');
+    const education = all.find((node) => attribute(node, 'id') === 'education');
+    assert.ok(text(education).includes(locale === 'es' ? 'En curso' : 'In progress'));
+    const fullText = text(document);
+    assert.ok(!fullText.includes('500k'));
+    assert.ok(!fullText.includes('500.000'));
+    assert.ok(fullText.includes('50k+'));
   });
 }

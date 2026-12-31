@@ -1,60 +1,46 @@
 ---
-const experiences = [
-  { phase: "Current / Recent", items: [
-    { company: "Capitole (Securitas Direct)", role: "Senior DevOps Engineer", period: "Jul 2025 – Jan 2026", location: "Madrid", highlights: ["GenAI-assisted ops: tool-calling workflows for incident triage via Jira/Jenkins", "Enhanced Jenkins CI/CD pipelines with traceability and automation", "Terraform IaC for standardized deployments across environments"], tag: "IoT · GenAI" },
-    { company: "Thoughtworks (easyJet)", role: "Senior Infrastructure Consultant", period: "Jan 2025 – Jul 2025", location: "Madrid", highlights: ["Designed scalable AWS IaC platform with modular Terraform (Shared/Account/Workspace layers)", "Automated multi-env provisioning with GitHub Actions CI/CD", "Integrated shared AWS resources (S3, ECR) for cost optimization"], tag: "AWS · IaC" },
-    { company: "Profile (Mercadona)", role: "DevOps Architect — Infra & QA Automation", period: "Apr 2024 – Jan 2025", location: "Madrid", highlights: ["Optimized CI/CD with Okteto, Jenkins, and CloudBees", "Integrated QA automation into pipelines reducing friction and risk"], tag: "CI/CD · QA" },
-  ]},
-  { phase: "Gaming Industry", items: [
-    { company: "Electronic Arts", role: "Senior DevOps Engineer — Dev & Release Engineering", period: "Mar 2023 – Mar 2024", location: "Madrid", highlights: ["Test automation for Madden 24, Madden 25 & College Football on PS5/XBSX", "20% dev cycle acceleration via Jenkins/Groovy pipeline optimization", "Perforce (P4) strategic problem resolution and edge server migration"], tag: "🏈 Madden · FY24 Award" },
-    { company: "Globant → Electronic Arts", role: "DevOps Engineer — EASW Infra Support", period: "Apr 2020 – Mar 2021", location: "Remote", highlights: ["K8s migrations on AWS for NHL, FIFA, Madden, UFC game infrastructure", "Terraform modules, GitLab CI, Terragrunt, Helm charts, Vault secrets"], tag: "🎮 FIFA · NHL" },
-  ]},
-  { phase: "Cloud & Startups", items: [
-    { company: "GrowBy (Freelance)", role: "Cloud Architect / DevOps Engineer", period: "Jul 2020 – Jun 2023", location: "Lima, Peru", highlights: ["Cencosud Bingo Metro: serverless platform (Amplify, AppSync, Lambda) — 500k+ users", "CrossCombatPeru: live streaming with AWS IVS + Lightsail"], tag: "Serverless · 500k" },
-    { company: "CloudAPPi", role: "DevOps Engineer", period: "Mar 2022 – Mar 2023", location: "Madrid", highlights: ["EventBridge serverless rules, CloudWatch alerting, SNS notifications", "ETL optimization with Lambda & Step Functions", "Azure DevOps pipelines and Azure cloud resource management"], tag: "ETL · Serverless" },
-  ]},
-  { phase: "Architecture & Leadership", items: [
-    { company: "innoQA (Deutsche Bank)", role: "DevOps Architect", period: "Mar 2021 – Mar 2022", location: "Madrid", highlights: ["CI/CD with K8s using GitHub Actions & Terraform Enterprise on GKE", "Application migration to container architecture on Google Cloud"], tag: "K8s · GKE" },
-    { company: "InnovarIT (Falabella / Tottus)", role: "Lead Tech — DevOps Engineer", period: "Mar 2019 – Mar 2020", location: "Lima, Peru", highlights: ["CI/CD standardization for retail LATAM — 50% faster time-to-market", "Cloud architecture for Fazil app — 80k+ users, Azure-GCP integration"], tag: "Lead · Retail" },
-  ]},
-  { phase: "Early Career", items: [
-    { company: "DXC Technology (Entel Perú)", role: "DevOps / Cloud Developer", period: "Mar 2017 – Dec 2018", location: "Lima, Peru", highlights: ["65% ROI improvement on digital transformation project", "First mobile app in LATAM deployed on Azure for employee attendance"], tag: "Digital Transformation" },
-    { company: "CDA Informática (BBVA)", role: "Java Analyst", period: "Apr 2016 – Mar 2017", location: "Lima, Peru", highlights: ["$30k/year savings through accounting process automation", "19% quality improvement in claims service via Java web apps"], tag: "Banking · Java" },
-  ]},
+const es = Astro.url.pathname.startsWith('/es');
+const entries = [
+  { company: 'Sabadell Digital', role: ['Arquitecto DevOps', 'DevOps Architect'], period: ['May 2026 – Actualidad', 'May 2026 – Present'], location: ['Provincia de Madrid', 'Madrid area'] },
+  { company: 'Trilogy', role: ['Ingeniero DevOps', 'DevOps Engineer'], period: ['Jul 2025 – Mar 2026', 'Jul 2025 – Mar 2026'], summary: ['Operación de entornos SaaS, gestión de incidencias y migración de cargas a AWS.', 'SaaS operations, incident management and migration of workloads to AWS.'], tag: 'SaaS · AWS' },
+  { company: 'Capitole (Securitas Direct)', role: ['Ingeniero DevOps', 'DevOps Engineer'], period: ['Jul 2025 – Ene 2026', 'Jul 2025 – Jan 2026'], location: ['Madrid', 'Madrid'], summary: ['Automatización de despliegues, pipelines CI/CD en Jenkins e infraestructura como código con Terraform.', 'Deployment automation, Jenkins CI/CD pipelines and infrastructure as code with Terraform.'], tag: 'IoT · CI/CD' },
+  { company: 'Thoughtworks', role: ['Consultor de infraestructura', 'Infrastructure Consultant'], period: ['Ene 2025 – Jul 2025', 'Jan 2025 – Jul 2025'], location: ['Madrid', 'Madrid'], summary: ['Diseño de infraestructura modular en AWS con Terraform y despliegues automatizados mediante GitHub Actions.', 'Modular AWS infrastructure design with Terraform and automated deployments using GitHub Actions.'], tag: 'AWS · IaC' },
+  { company: 'Right People Group', role: ['Formador técnico de AWS', 'AWS Technical Trainer'], period: ['May 2024 – Jul 2024', 'May 2024 – Jul 2024'], summary: ['Diseño e impartición de formación práctica en servicios cloud de AWS para equipos técnicos.', 'Designed and delivered practical AWS cloud training for technical teams.'], tag: 'AWS · Training' },
+  { company: 'Profile Software Services (Mercadona)', role: ['Arquitecto DevOps', 'DevOps Architect'], period: ['Abr 2024 – Ene 2025', 'Apr 2024 – Jan 2025'], location: ['Madrid', 'Madrid'], summary: ['Pipelines CI/CD con Okteto, Jenkins y CloudBees, integrados con herramientas de automatización de QA.', 'CI/CD pipelines with Okteto, Jenkins and CloudBees, integrated with QA automation tools.'], tag: 'CI/CD · QA' },
+  { company: 'Electronic Arts', role: ['Ingeniero DevOps · Desarrollo y lanzamientos', 'DevOps Engineer · Development and Release Engineering'], period: ['Mar 2023 – Mar 2024', 'Mar 2023 – Mar 2024'], location: ['Madrid', 'Madrid'], summary: ['Automatización de pruebas para videojuegos y optimización de procesos de desarrollo con Jenkins y Perforce.', 'Game test automation and development process improvements with Jenkins and Perforce.'], tag: 'Gaming · DevOps' },
+  { company: 'CloudAPPi', role: ['Ingeniero DevOps', 'DevOps Engineer'], period: ['Mar 2022 – Mar 2023', 'Mar 2022 – Mar 2023'], location: ['Madrid', 'Madrid'], summary: ['Servicios serverless y procesos ETL en AWS, monitorización y pipelines en Azure DevOps.', 'AWS serverless and ETL processes, monitoring and Azure DevOps pipelines.'], tag: 'AWS · Azure' },
+  { company: 'Potrero Digital', role: ['Instructor AWS re/Start', 'AWS re/Start Instructor'], period: ['Jul 2021 – Dic 2021', 'Jul 2021 – Dec 2021'], summary: ['Formación en tecnologías cloud y programación Python.', 'Training in cloud technologies and Python programming.'], tag: 'AWS · Python' },
+  { company: 'innoQA (Deutsche Bank)', role: ['Arquitecto DevOps', 'DevOps Architect'], period: ['Mar 2021 – Mar 2022', 'Mar 2021 – Mar 2022'], location: ['Madrid', 'Madrid'], summary: ['CI/CD e infraestructura para migrar aplicaciones y servicios a contenedores en Google Cloud.', 'CI/CD and infrastructure for application and service migrations to containers on Google Cloud.'], tag: 'Kubernetes · GKE' },
+  { company: 'GrowBy', role: ['Arquitecto cloud e ingeniero DevOps freelance', 'Freelance Cloud Architect and DevOps Engineer'], period: ['Jul 2020 – Jun 2023', 'Jul 2020 – Jun 2023'], location: ['Lima, Perú', 'Lima, Peru'], summary: ['Arquitectura de Bingo Metro para Cencosud y servicios cloud para proyectos digitales.', 'Bingo Metro architecture for Cencosud and cloud services for digital projects.'], tag: 'AWS · Serverless' },
+  { company: 'Globant (Electronic Arts)', role: ['Ingeniero DevOps · Soporte de infraestructura', 'DevOps Engineer · Infrastructure Support'], period: ['Abr 2020 – Mar 2021', 'Apr 2020 – Mar 2021'], summary: ['Infraestructura de videojuegos en AWS y Kubernetes, con Terraform, GitLab CI, Helm y Vault.', 'Video game infrastructure on AWS and Kubernetes, using Terraform, GitLab CI, Helm and Vault.'], tag: 'Gaming · AWS' },
+  { company: 'New Horizons Computer Learning Centers', role: ['Instructor de TI', 'IT Instructor'], period: ['Dic 2019 – May 2020', 'Dec 2019 – May 2020'], location: ['Lima, Perú', 'Lima, Peru'], summary: ['Formación en DevOps, Apache Kafka y tecnologías cloud.', 'Training in DevOps, Apache Kafka and cloud technologies.'], tag: 'DevOps · Training' },
+  { company: 'InnovarIT (Tottus)', role: ['Líder técnico e ingeniero DevOps', 'Technical Lead and DevOps Engineer'], period: ['Nov 2019 – Mar 2020', 'Nov 2019 – Mar 2020'], location: ['Lima, Perú', 'Lima, Peru'], summary: ['Integraciones cloud entre Azure y Google Cloud y arquitectura para la aplicación Fazil.', 'Azure and Google Cloud integrations and architecture for the Fazil application.'], tag: 'Cloud · Retail' },
+  { company: 'InnovarIT (Tottus)', role: ['Ingeniero DevOps y desarrollador cloud', 'DevOps Engineer and Cloud Developer'], period: ['Mar 2019 – Nov 2019', 'Mar 2019 – Nov 2019'], location: ['Lima, Perú', 'Lima, Peru'], summary: ['Microservicios y automatización de integración y despliegue continuo para retail.', 'Microservices and continuous integration and deployment automation for retail.'], tag: 'CI/CD · Retail' },
+  { company: 'DXC Technology (Entel Perú)', role: ['Ingeniero DevOps', 'DevOps Engineer'], period: ['Ago 2018 – Dic 2018', 'Aug 2018 – Dec 2018'], location: ['Lima, Perú', 'Lima, Peru'], summary: ['Servicios backend en Node.js para una aplicación móvil de asistencia desplegada en Azure.', 'Node.js backend services for an employee attendance application deployed on Azure.'], tag: 'Node.js · Azure' },
+  { company: 'DXC Technology (Entel Perú)', role: ['Desarrollador cloud', 'Cloud Developer'], period: ['Mar 2017 – Jul 2018', 'Mar 2017 – Jul 2018'], location: ['Lima, Perú', 'Lima, Peru'], summary: ['Servicios web Java para proyectos de transformación digital en telecomunicaciones.', 'Java web services for digital transformation projects in telecommunications.'], tag: 'Java · Cloud' },
+  { company: 'CDA Informática (BBVA)', role: ['Analista Java', 'Java Analyst'], period: ['Abr 2016 – Mar 2017', 'Apr 2016 – Mar 2017'], location: ['Perú', 'Peru'], summary: ['Automatización de procesos financieros e integración de aplicaciones con sistemas existentes.', 'Financial process automation and application integration with existing systems.'], tag: 'Java · Banking' },
+  { company: 'Universidad de Lima', role: ['Coordinador de proyectos · Tecnologías de Información', 'Project Coordinator · Information Technology'], period: ['May 2015 – Abr 2016', 'May 2015 – Apr 2016'], location: ['Perú', 'Peru'], summary: ['Coordinación de aplicaciones internas y planificación del proyecto móvil App ULima.', 'Coordinated internal applications and planned the App ULima mobile project.'], tag: 'Project coordination' },
+  { company: 'Universidad de Lima', role: ['Profesor universitario asistente', 'Assistant Professor'], period: ['Abr 2014 – Nov 2014', 'Apr 2014 – Nov 2014'], location: ['Lima, Perú', 'Lima, Peru'], summary: ['Asistencia docente en Fundamentos de Programación.', 'Teaching assistance in Fundamentals of Programming.'], tag: 'Teaching · Programming' },
 ];
+const text = (value: string[]) => value[es ? 0 : 1];
 ---
 <section id="experience" class="py-32 px-6">
   <div class="max-w-5xl mx-auto">
-    <h2 class="reveal text-sm font-mono text-accent uppercase tracking-widest mb-2">Experience</h2>
-    <p class="reveal text-3xl sm:text-4xl font-bold text-text mb-4">Career journey</p>
+    <h2 class="reveal text-sm font-mono text-accent uppercase tracking-widest mb-2">{es ? 'Experiencia' : 'Experience'}</h2>
+    <p class="reveal text-3xl sm:text-4xl font-bold text-text mb-4">{es ? 'Trayectoria profesional' : 'Career journey'}</p>
     <div class="lightsaber-line w-20 mb-16 reveal"></div>
-
-    {experiences.map((group) => (
-      <div class="mb-16">
-        <h3 class="reveal text-xs font-mono text-accent-alt uppercase tracking-widest mb-8 pl-4 border-l-2 border-accent-alt">{group.phase}</h3>
-        <div class="space-y-6">
-          {group.items.map((exp) => (
-            <div class="reveal group p-6 rounded-2xl border border-border bg-surface/50 card-hover hover:border-accent/30 transition-all">
-              <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-                <div>
-                  <h4 class="text-base font-bold text-text group-hover:text-accent transition-colors">{exp.company}</h4>
-                  <p class="text-sm text-text-muted">{exp.role}</p>
-                </div>
-                <div class="text-right">
-                  <span class="text-xs font-mono text-text-muted">{exp.period}</span>
-                  <span class="block text-xs text-text-muted/60">{exp.location}</span>
-                </div>
-              </div>
-              <ul class="space-y-1 mb-3">
-                {exp.highlights.map((h) => (
-                  <li class="text-sm text-text-muted pl-4 relative before:content-['▹'] before:absolute before:left-0 before:text-accent before:text-xs">{h}</li>
-                ))}
-              </ul>
-              <span class="inline-block px-2 py-0.5 text-xs font-mono rounded-md bg-accent/10 text-accent border border-accent/20">{exp.tag}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    ))}
+    <p class="reveal text-sm text-text-muted mb-8">{es ? 'Tecnología, arquitectura y formación: una trayectoria que también alimenta mi trabajo en el fútbol.' : 'Technology, architecture and teaching: a career that also informs my work in football.'}</p>
+    <div class="space-y-6">
+      {entries.map((exp) => (
+        <article class="reveal group p-6 rounded-2xl border border-border bg-surface/50 card-hover hover:border-accent/30 transition-all" data-company={exp.company}>
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div><h3 class="text-base font-bold text-text group-hover:text-accent transition-colors">{exp.company}</h3><p class="text-sm text-text-muted">{text(exp.role)}</p></div>
+            <div class="text-right"><span class="text-xs font-mono text-text-muted">{text(exp.period)}</span>{exp.location && <span class="block text-xs text-text-muted/60">{text(exp.location)}</span>}</div>
+          </div>
+          {exp.summary && <p class="text-sm text-text-muted leading-relaxed mt-3">{text(exp.summary)}</p>}
+          {exp.tag && <span class="inline-block mt-3 px-2 py-0.5 text-xs font-mono rounded-md bg-accent/10 text-accent border border-accent/20">{exp.tag}</span>}
+        </article>
+      ))}
+    </div>
   </div>
 </section>

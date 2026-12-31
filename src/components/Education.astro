@@ -1,5 +1,7 @@
 ---
+const es = Astro.url.pathname.startsWith('/es');
 const education = [
+  { emoji: "🐍", title: es ? "V Máster en Python Avanzado Aplicado al Deporte" : "5th Master's in Advanced Python Applied to Sport", institution: "Sports Data Campus", period: es ? "En curso" : "In progress", detail: "" },
   { emoji: "⚽", title: "Master in Big Data Applied to Football Scouting", institution: "Sport Data Campus · Sevilla FC Innovation Center · UCAM", period: "2022 – 2023", detail: "Grade: Outstanding (Sobresaliente)" },
   { emoji: "🎓", title: "B.Sc. Systems Engineering", institution: "Universidad de Lima", period: "2010 – 2014", detail: "Diploma in Software Engineering" },
 ];
@@ -9,6 +11,8 @@ const certs = [
   { name: "Reliable GCP Infrastructure: Design & Process", year: "" },
   { name: "Essential GCP Infrastructure: Core Services", year: "" },
   { name: "Android Application Development", year: "" },
+  { name: es ? "Cisco CCNA — certificado parcial" : "Cisco CCNA — partial certificate", year: "" },
+  { name: es ? "Oracle DBA — certificado parcial" : "Oracle DBA — partial certificate", year: "" },
   { name: "AWS Summit Madrid — GameDay/ML Top 10", year: "2023" },
   { name: "Python 3 (CodinGame)", year: "2021" },
 ];
